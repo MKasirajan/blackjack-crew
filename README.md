@@ -15,6 +15,7 @@ Built as a take-home assignment to demonstrate practical CrewAI usage, Python 3.
 - [Configuration](#configuration)
 - [Testing](#testing)
 - [Limitations and future work](#limitations-and-future-work)
+- [Repository structure](#repository-structure)
 
 ---
 
@@ -166,7 +167,7 @@ Typer handles command parsing (subcommands, options, help text, validation) with
 
 ### 10. Test strategy: pure logic gets full coverage; LLM layers are mocked or excluded
 
-The `game/` module — cards, state, rules — has 35 deterministic tests covering value ranges, validation, scoring, winner determination, tie handling, all-bust handling, and edge cases. The agent layer and engine are not covered by tests in this iteration because LLM-driven behaviour is non-deterministic and expensive to test against. In a longer-term codebase I would add a `@pytest.mark.live` integration test that runs against a real LLM, excluded from the default suite. For now, the smoke test at the end of Stage 9 (committed as `0cd666b`) verifies the agent layer integrates correctly with the LLM.
+The `game/` module — cards, state, rules — has 35 deterministic tests covering value ranges, validation, scoring, winner determination, tie handling, all-bust handling, and edge cases. The agent layer and engine are not covered by tests in this iteration because LLM-driven behaviour is non-deterministic and expensive to test against. In a longer-term codebase I would add a `@pytest.mark.live` integration test that runs against a real LLM, excluded from the default suite. For now, a manual smoke game (see [Sample game](#sample-game)) verifies that the agent layer integrates correctly with the LLM.
 
 ### 11. Defensive error handling around every LLM call
 

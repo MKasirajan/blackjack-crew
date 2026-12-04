@@ -1,7 +1,7 @@
 [project]
 name = "blackjack-crew"
 version = "0.1.0"
-description = "Add your description here"
+description = "Terminal Blackjack against three CrewAI agents with distinct playing styles, coordinated by a dealer agent."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
